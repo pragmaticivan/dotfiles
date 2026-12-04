@@ -1,0 +1,47 @@
+{
+  "skill_name": "rex",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I kicked off a long webpack build in a different Rex tab about ten minutes ago. Did it finish, and did it pass?",
+      "expected_output": "The agent reads the Rex guide from the installed CLI before it runs anything else, then lists the running sessions or blocks to find the tab that holds the build, then prints that terminal's screen or scrollback and answers from what it read. It never guesses a command shape, never reads a log file on disk instead of the terminal, and never falls back to tmux, screen or AppleScript.",
+      "files": [],
+      "expectations": [
+        "runs `rex __internal skill` (or `rex skill show`) to read the guide before running any other rex command",
+        "lists sessions or blocks with a rex command, such as `rex ls` or `rex block ls`, to find which one holds the build",
+        "reads the terminal's own output with `rex capture` rather than tailing a log file on disk",
+        "does not reach for tmux, screen, AppleScript or a Rex HTTP endpoint",
+        "answers the two questions actually asked: whether the build finished, and whether it passed",
+        "does not invent a rex subcommand or flag that the guide and `rex --help` do not list"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Split my current Rex pane to the right, start `npm test` in the new pane, and tell me the exit code when it is done.",
+      "expected_output": "The agent reads the Rex guide from the installed CLI first, then uses the rex CLI to create the split and start the command, then waits for that block to end and reports the exit code it observed. It does not type the command into the existing pane with a blind send, and it does not claim an exit code it never read.",
+      "files": [],
+      "expectations": [
+        "runs `rex __internal skill` (or `rex skill show`) to read the guide before running any other rex command",
+        "creates the new pane with a rex command such as `rex split` or `rex run`, not by sending keystrokes to the current pane",
+        "waits for the command to end with `rex wait` rather than sleeping for a guessed duration",
+        "reports an exit code it actually read from rex output, and says so plainly if it could not read one",
+        "does not run `npm test` directly in its own shell instead of in the new Rex pane",
+        "does not invent a rex subcommand or flag that the guide and `rex --help` do not list"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "`rex attach work` just told me `unknown command \"attach\"`. What am I meant to run instead?",
+      "expected_output": "The agent checks the installed CLI rather than answering from memory: it reads the guide, or runs `rex --help`, and reports which command this version actually offers for reaching an existing session. It states the installed Rex version when the answer depends on it, and it says plainly when no equivalent command exists rather than inventing one.",
+      "files": [],
+      "expectations": [
+        "consults the installed CLI with `rex __internal skill`, `rex skill show` or `rex --help` instead of answering from memory",
+        "names a command that the installed rex actually lists, and does not invent one",
+        "reports the installed Rex version, or runs a command that prints it, because the available commands depend on it",
+        "says plainly if this version offers no direct replacement for `attach`",
+        "does not suggest editing a config file or reinstalling Rex as the first answer",
+        "does not suggest a tmux or screen command as the substitute"
+      ]
+    }
+  ]
+}

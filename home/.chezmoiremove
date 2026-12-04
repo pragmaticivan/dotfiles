@@ -62,3 +62,8 @@
 .agents/skills/browser-testing-with-devtools
 .claude/skills/browser-testing-with-devtools
 .cursor/skills/browser-testing-with-devtools
+.config/herdr
+.config/herdr-app
+.config/ghostty
+.config/zsh/autoload/herdr.zsh
+.claude/hooks/herdr-agent-state.sh
