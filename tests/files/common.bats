@@ -10,13 +10,12 @@
         "${HOME}/.config/atuin/config.toml"
         "${HOME}/.config/bat/config"
         "${HOME}/.config/btop/btop.conf"
-        "${HOME}/.config/ghostty/config"
+        "${HOME}/.config/rex/init.lua"
         "${HOME}/.config/k9s/config.yaml"
         "${HOME}/.config/lazygit/config.yml"
         "${HOME}/.config/mise/config.toml"
         "${HOME}/.config/nvim/init.lua"
         "${HOME}/.config/yazi/yazi.toml"
-        "${HOME}/.config/herdr/config.toml"
     )
 
     for file in "${files_exists[@]}"; do
@@ -31,13 +30,12 @@
         "${HOME}/.config/atuin"
         "${HOME}/.config/bat"
         "${HOME}/.config/btop"
-        "${HOME}/.config/ghostty"
+        "${HOME}/.config/rex"
         "${HOME}/.config/k9s"
         "${HOME}/.config/lazygit"
         "${HOME}/.config/mise"
         "${HOME}/.config/nvim"
         "${HOME}/.config/yazi"
-        "${HOME}/.config/herdr"
         "${HOME}/.config/zsh"
     )
 
@@ -113,7 +111,6 @@
 @test "[common] claude hooks are executable" {
     hooks=(
         "${HOME}/.claude/hooks/statusline.sh"
-        "${HOME}/.claude/hooks/herdr-agent-state.sh"
         "${HOME}/.claude/hooks/git-push-guard.sh"
     )
 
@@ -206,4 +203,32 @@
         echo "Found ${link_count} skill symlinks in ${parent}"
         [ "${link_count}" -gt 0 ]
     done
+}
+
+@test "[common] rex accepts the vendored skill stub" {
+    # Rex compares the file with the stub its own version writes. chezmoi pins a
+    # copy, thus an edit to it makes Rex report "foreign" and stop warning that
+    # the stub went stale. Keep the copy byte-exact with "rex skill show".
+    if ! command -v rex >/dev/null 2>&1; then
+        skip "rex is not installed on this machine"
+    fi
+
+    run rex skill status
+    [ "$status" -eq 0 ]
+    echo "${output}"
+    [[ "${output}" != *foreign* ]]
+}
+
+@test "[common] rex config loads with no error" {
+    if ! command -v rex >/dev/null 2>&1; then
+        skip "rex is not installed on this machine"
+    fi
+
+    run rex config check
+    [ "$status" -eq 0 ]
+    echo "${output}"
+    [[ "${output}" != *error* ]]
+    [[ "${output}" != *warning* ]]
+    # A missing file also reports no error, thus assert that the bindings loaded.
+    [[ "${output}" != *"bindings: 0"* ]]
 }
