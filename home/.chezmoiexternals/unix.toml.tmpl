@@ -9,7 +9,10 @@ url = "https://github.com/catppuccin/btop/archive/89ff712eb62747491a76a7902c4750
 stripComponents = 2
 include = ["*/themes/catppuccin_*.theme"]
 
-[".config/ghostty/themes"]
+# Rex has no Catppuccin theme of its own, but it imports Ghostty theme files.
+# Keep this archive as the Catppuccin source and let the Rex setup script import
+# the light and the dark flavor.
+[".config/rex/themes"]
 type = "archive"
 # pin: latest main (no tags)
 url = "https://github.com/catppuccin/ghostty/archive/5a58926563ddacbde4a12b4a347464c2c6945393.tar.gz"

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Rex keeps its appearance in the preferences of the Mac app, not in init.lua:
+# rex.set knows no client setting. The action API is the documented way to set
+# it, and the app answers actions only when Remote Control is on, under
+# Settings > General. A machine without Rex, or with the app closed, skips the
+# appearance step and keeps the rest of the apply green.
+#
+# "terminfo setup --entry-only" installs the xterm-rex entry and leaves the ssh
+# configuration alone, because chezmoi owns it. The Include line for
+# ~/.config/rex/ssh_config belongs in home/dot_ssh.
+
+if ! command -v rex >/dev/null 2>&1; then
+  exit 0
+fi
+
+rex terminfo setup --entry-only >/dev/null
+
+client=$(rex client ls --json 2>/dev/null |
+  python3 -c 'import json, sys
+clients = json.load(sys.stdin)["clients"]
+apps = [c for c in clients if c.get("info", {}).get("kind") == "app"]
+print(apps[0]["client_id"] if apps else "")' 2>/dev/null || true)
+
+if [ -z "$client" ]; then
+  echo "Rex is not running, thus its appearance stays as it is." >&2
+  echo "Start Rex and run 'chezmoi apply' again." >&2
+  exit 0
+fi
+
+# The "do" subcommand is quoted because a bare one reads as the loop keyword.
+rex_do() {
+  rex "do" -C "$client" "$@"
+}
+
+if ! rex_do client.setting.interface.appearance.scheme value=auto >/dev/null 2>&1; then
+  echo "Rex refused the action. Turn on Remote Control in Settings > General," >&2
+  echo "then run 'chezmoi apply' again." >&2
+  exit 0
+fi
+
+set_rex() {
+  rex_do "$@" >/dev/null
+}
+
+import_theme() {
+  rex_do client.theme.import "path=$HOME/.config/rex/themes/catppuccin-$1.conf" --json |
+    python3 -c 'import json, sys
+imported = json.load(sys.stdin)
+print(imported.get("name") or imported.get("id") or "")'
+}
+
+light=$(import_theme {{ .catppuccinLightFlavour }})
+dark=$(import_theme {{ .catppuccinDarkFlavour }})
+
+set_rex client.setting.themes.light.palette "value=$light"
+set_rex client.setting.themes.dark.palette "value=$dark"
+
+set_rex client.setting.terminal.typography.font "value=JetBrainsMono Nerd Font"
+set_rex client.setting.terminal.typography.size value={{ .terminalFontSize }}
+set_rex client.setting.terminal.cursor.blink value=off
+set_rex client.setting.terminal.selection.copy_on_select value=true
+set_rex client.setting.notifications.activity.sounds value=false
