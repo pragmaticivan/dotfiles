@@ -67,3 +67,6 @@
 .config/ghostty
 .config/zsh/autoload/herdr.zsh
 .claude/hooks/herdr-agent-state.sh
+.agents/skills/why/references
+.agents/skills/architect/references/rationale-template.md
+.agents/skills/architect/references/runner-prompt.md

@@ -134,7 +134,7 @@ Each live lane runs at the PR head and drives the surface per **Driving the surf
 - [ ] Root's clean verdict at the exact head SHA.
 - [ ] review bot triage done.
 - [ ] Rebased onto current trunk after the verdict, patch-id unchanged.
-- [ ] <The owner squash-merges its own PR, or the root appends the PR to the Graphite stack and the operator lands it.>
+- [ ] <The owner squash-merges its own PR, or the root appends the PR to the stack and the operator lands it.>
 
 ## Close the program
 
