@@ -12,8 +12,8 @@ Look for these problems, in this order:
 4. **Too big, or cut by layer.** The ticket holds more than one outcome, or one agent cannot finish it in one fresh context window. Or an epic child covers only one layer and a person cannot verify it alone. Propose the split or the merge.
 5. **Cold-reader gaps.** A question that an engineer with no context must ask before they can start.
 6. **Parallel conflicts.** Epic only. Two tickets in different lanes that edit the same files, or a `Depends on` that the lanes do not respect.
-
-7. **Over-blocking.** A `[blocking]` question whose answer does not change what gets built. Downgrade it to `[non-blocking]`.
+7. **Empty outcome.** A `Success` that names no metric or no place to read it, a metric that nobody gave and that is not marked `(proposed)`, a number that no source gives, or a copy of the `Acceptance Criteria`.
+8. **Over-blocking.** A `[blocking]` question whose answer does not change what gets built. Downgrade it to `[non-blocking]`.
 
 Report only problems that change what a human or an agent does next. Skip style.
 

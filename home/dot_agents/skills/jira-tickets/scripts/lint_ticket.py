@@ -31,8 +31,13 @@ def lint(kind, text, markers):
         problems.append("first line must be `# <title>`")
     if re.search(r"<[A-Z][^>]*>", re.sub(r"`[^`]*`", "", text)):
         problems.append("unfilled `<placeholder>` left in the ticket")
-    if kind != "epic" and not re.search(r"^- \[ \] ", text, re.M):
-        problems.append("`Acceptance Criteria` has no `- [ ]` item")
+    if kind != "epic":
+        criteria = len(re.findall(r"^- \[ \] ", text, re.M))
+        words = len(text.split())
+        if not 2 <= criteria <= 8:
+            problems.append(f"`Acceptance Criteria` has {criteria} `- [ ]` items, must have 2 to 8")
+        if words > 600:
+            problems.append(f"{words} words, must have 600 at most: cut it or split the ticket")
     if "[blocking]" in text and re.search(r"Ready for an agent:\*\* yes", text):
         problems.append("says ready for an agent but has a [blocking] question")
     return problems

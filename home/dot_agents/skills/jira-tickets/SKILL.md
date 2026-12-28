@@ -21,17 +21,35 @@ Read `references/templates.md` now. Each later step uses it.
 | A user notices the change | Story |
 | Anything else: refactor, upgrade, config, migration, spike | Task |
 
-- **Missing facts.** Ask one batched question only when you cannot write the title or the `TL;DR`. Make every other gap an open question in the ticket. Grooming answers open questions faster than chat does.
+- **Missing facts, one ticket.** Ask one batched question only when you cannot write the title or the `TL;DR`. Make every other gap an open question in the ticket.
+- **Missing facts, epic.** Do the intake round below before you draft. A gap in an epic repeats in each child, thus close it once, here.
+
+### Intake round (epic only)
+
+Run the grounding and the context fetch from step 2 first. Then fill this table from the request and from what they found:
+
+| Need | Closed when you know |
+| --- | --- |
+| Success | The metric, its baseline, target, and date, and where a person reads it |
+| Guard | One thing that must not get worse, and the check that shows it |
+| Edges | What is in, and what a reader could expect but is out |
+| Decisions | Each choice that changes what gets built: storage, API shape, rollout, compatibility |
+| Place | The one repository for each child, and its Jira component |
+| Access | Each credential, approval, or other team that the work waits for |
+
+Ask the user for all the open rows in one round, with the question tool of the host. Give a recommended answer for each question, and say what you found. Put the questions that change the `Breakdown` first. Do not ask for a fact that the code or Jira shows.
+
+Do not stop when there is no question tool, or when the user does not know. Draft the epic, make each open row an open question with an owner, and put those questions first in the step 5 report. Always include the success measure there when the user did not confirm it, also when it is `[non-blocking]`.
 
 ## 2. Gather and draft in parallel
 
-Send these in one message so they run at the same time:
+Send these in one message so they run at the same time. For an epic, the grounding and the context come before the intake round, and the drafts come after it:
 
 - **Grounding.** Do this only inside a git repository, when the work touches code. Spawn one read-only subagent (in Claude Code, `Explore`, model `haiku`). Ask it for the area, the entry point (file and symbol), the test or check command, and the files that the change will likely edit. It must return 15 lines or fewer, and each path must be one it opened.
 - **Context.** Fetch each parent epic or linked key that the request names. Stop and ask when a key resolves to a different title or to a cancelled issue, because a key with two digits swapped is a common mistake. When Jira is reachable, run one JQL search for open issues that already cover this work. Report a likely duplicate in step 5. Do not draft a second copy of it.
 - **Drafts.**
   - One ticket: draft it yourself while the grounding runs. Then fill in the `Agent notes` from the grounding result.
-  - An epic: write the epic and its `Breakdown` table yourself. Then spawn one drafter subagent for each child ticket, all in one message (in Claude Code, `general-purpose`, model `sonnet`). Give each drafter the path to `references/templates.md`, its row from the table, the epic `TL;DR`, the grounding result, and its output path. Do not paste other drafts into its prompt.
+  - An epic: write the epic and its `Breakdown` table yourself. Then spawn one drafter subagent for each child ticket, all in one message (in Claude Code, `general-purpose`, model `sonnet`). Give each drafter the path to `references/templates.md`, its row from the table, the epic `TL;DR` and `Outcome`, the answers from the intake round, the grounding result, and its output path. Do not paste other drafts into its prompt.
 
 Write each ticket to its own file in `/tmp/jira-tickets/<run-slug>/`. Use `00-epic.md` for the epic and `<nn>-<slug>.md` for each child. Agents that write in parallel must not share a file.
 
@@ -45,7 +63,7 @@ Lanes come from the files that each ticket edits. Tickets that edit the same fil
 python3 <skill-dir>/scripts/lint_ticket.py story /tmp/jira-tickets/<run>/01-x.md task /tmp/jira-tickets/<run>/02-y.md
 ```
 
-Fix each `FAIL` before validation. The lint finds dropped sections, placeholders that remain, a `Acceptance Criteria` with no checkbox, and a ticket that is "ready" while it has a blocking question.
+Fix each `FAIL` before validation. The lint finds dropped sections, placeholders that remain, fewer than 2 or more than 8 `Acceptance Criteria` items, more than 600 words, and a ticket that is "ready" while it has a blocking question.
 
 ## 4. Validate
 
@@ -63,7 +81,7 @@ Show the tickets in chat, epic first. Then show a short report:
 
 ## 6. Write to Jira, only with approval
 
-Create or update issues only after the user approves the specific action. Use a Jira write tool from the Atlassian MCP when one exists. If not, use `acli` when `acli jira auth status` succeeds. Create the epic first, then the children with the epic as parent. Create one issue and make sure that Jira accepts it before you create the others. If Jira rejects a create for a missing required field, fetch an existing issue of the same project and type, and copy only that field. Then replace the `#` numbers in each `Depends on` with the new keys, and link each dependency as in "Link dependencies" below. Add the `ready-for-agent` label to each ticket whose `Ready for an agent` is `yes`. Then an agent can find ready work with a JQL query.
+Create or update issues only after the user approves the specific action. Use a Jira write tool from the Atlassian MCP when one exists. If not, use `acli` when `acli jira auth status` succeeds. Create the epic first, then the children with the epic as parent. Create one issue and make sure that Jira accepts it before you create the others. If Jira rejects a create for a missing required field, fetch an existing issue of the same project and type, and copy only that field. Set the Jira component from the `Repo` line on each child, because a coding factory can use the component to pick the repository. `acli` has no component flag, thus when no write tool can set it, list the components in the report for the user to set. Then replace the `#` numbers in each `Depends on` with the new keys, and link each dependency as in "Link dependencies" below. Add the `ready-for-agent` label to each ticket whose `Ready for an agent` is `yes`. Then an agent can find ready work with a JQL query.
 
 After the writes, fetch each issue again and check two things:
 
