@@ -29,7 +29,7 @@ Route elsewhere when the shape differs. A queue of independent PRs is `autopilot
 2. **Build.** Run `feature.md`, and hold its three load-bearing steps as their own todo items, because a pointer to another playbook does not keep them in view.
 
    1. **`how`** over each affected subsystem before changing it.
-   2. **`architect`** for parallel design exploration. A skip stays as `architect skipped: <reason>` in the todolist and the trail.
+   2. **`architect`** for the shape. A skip stays as `architect skipped: <reason>` in the todolist and the trail.
    3. **Delegate the code-writing** to a subagent with a named scope and success criteria, then review its diff yourself. `feature.md` step 4 marks this mandatory with no skip-with-reason escape, and the **laziness-protocol** does not override it. The gain is review separation, not lines saved. Writing the code yourself means step 4 reviews your own work with no independent pass anywhere in the chain.
 
    Then `feature.md` steps 5 and 6: verify, and rebase into small ordered commits.
@@ -88,10 +88,10 @@ Route elsewhere when the shape differs. A queue of independent PRs is `autopilot
 
    A draft PR can never report `READY`, so do not wait for it. The stop verdict here is CI decided, every review thread triaged per `../references/review-bot-triage.md`, and the PR still in draft.
 
-   For a stack, work the merge frontier and nothing above it, per `babysit.md` step 2, and never mutate stack topology from inside a babysit, per its step 4.
+   For a stack, work the merge frontier and nothing above it, per `babysit.md` step 2, and never change the stack's shape from inside a babysit, per its step 3.
 
    Gate: CI decided, no unhandled thread, and `isDraft` still true. For a stack, that verdict is on the frontier layer.
 
-9. **Stop at CI-decided.** Do not mark the PR ready for review, do not merge, and do not arm merge-when-ready. Landing is `shipping.md`, which the user invokes after marking the PR ready, because green is not safe and an independent verdict has to come from an agent that did not write the code.
+9. **Stop at CI-decided.** Do not mark the PR ready for review, do not merge, and do not arm auto-merge. Landing is `shipping.md`, which the user invokes after marking the PR ready, because green is not safe and an independent verdict has to come from an agent that did not write the code.
 
 **Reply:** the gate verdict for each of the ten steps, the draft PR link, what you applied versus recorded as a residual and where that record lives, the blast-radius safety fact with the rung it reached, the verification surface and its evidence for step 2 and step 6, the decision-trail path, and what marking it ready and landing still needs.

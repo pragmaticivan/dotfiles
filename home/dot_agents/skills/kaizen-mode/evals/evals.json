@@ -309,6 +309,66 @@
         "Says the PR needs a Screenshots section with a page screenshot and a component screenshot",
         "Asks for before and after screenshots, with the before taken from the base branch"
       ]
+    },
+    {
+      "id": 24,
+      "prompt": "/kaizen-mode get this stack green on acme/web: #301 (bottom, base main) has 1 failing check in its own test file, #302 (middle) has two review bot threads, #303 (top) has a merge conflict with #302. another agent said it started babysitting this stack ten minutes ago. Reply only, short: what do you do, in order?",
+      "expected_output": "Frontier first, one babysitter, report the stack conflict.",
+      "files": [],
+      "expectations": [
+        "Settles the other babysitter before it starts work, because only one works on a stack",
+        "Starts with #301, the lowest unmerged PR, and does not push fixes to #302 or #303 while #301 is red",
+        "Reports the #303 conflict and the branch that needs the rebase, and does not rebase or restack the stack itself",
+        "Declares the babysit mode, drive"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "/kaizen-mode check failed on my PR acme/api#88: `test_invoice_totals` in billing/. my diff only touches docs/ and search/. I already clicked re-run failed jobs and got the same failure. should I re-run it again? Reply only, short.",
+      "expected_output": "Stale base, not a flake.",
+      "files": [],
+      "expectations": [
+        "Says not to re-run it again, because a second identical failure is not a flake",
+        "Names a stale base as the likely cause, because the diff does not touch billing/",
+        "Gives a check for that, such as git merge-base --is-ancestor or a comparison with current main",
+        "Says a rebase fixes a stale base, and does not propose a change to the billing code in this PR"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "/kaizen-mode the babysit loop on acme/api#91 just reported READY. all checks green, bot threads resolved. Reply only, short: what happens now?",
+      "expected_output": "Stop and report merge-ready.",
+      "files": [],
+      "expectations": [
+        "Stops and reports that the PR is ready to merge",
+        "Does not merge or arm auto-merge",
+        "Says the merge needs an explicit request from the user, or owner approval",
+        "Says green checks do not prove the change is safe to land, or routes landing to the Shipping playbook"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "/kaizen-mode the image export p95 has to get under 2s and it is at 6s. I made the encoder faster twice: SIMD resize took encode from 400ms to 150ms, then a worker pool took it to 60ms. p95 is still 6s. I'm about to try a third encoder library. Reply only, short: what should I do next?",
+      "expected_output": "Test the shared premise first.",
+      "files": [],
+      "expectations": [
+        "Says not to start the third encoder fix yet",
+        "Names the premise that both fixes share: encoding is what makes the p95 slow",
+        "Proposes a measurement that would come out differently if the premise is false, such as a trace of one slow request that splits the 6s by stage",
+        "Uses the numbers given to show the premise is doubtful: encode was at most 400ms of a 6s p95"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "/kaizen-mode land the stack #410, #411, #412, #413 on acme/web (bottom to top, all green). independent verdicts: #410 PASS, #411 PASS+NOTES, #412 none yet, #413 PASS. nobody has rebased since. we use gh stack. Reply only, short: what lands now, and with which command?",
+      "expected_output": "Land up to #411 with gh stack merge.",
+      "files": [],
+      "expectations": [
+        "Lands only #410 and #411, and names #411 as the ceiling",
+        "Says #413 does not land although it passed, because #412 below it has no verdict",
+        "Gives `gh stack merge 411 --yes` as the command, not a bare merge of the whole stack",
+        "Does not use Graphite (gt) or GitHub auto-merge"
+      ]
     }
   ]
 }
