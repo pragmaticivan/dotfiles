@@ -1,8 +1,5 @@
 pkgs:
   ubuntu:
-    repositories:
-      - "ppa:neovim-ppa/stable"
-
     pkgs:
       # Text / Code Editor, IDE
       - "neovim"
