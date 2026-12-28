@@ -34,6 +34,19 @@ merged_column() {
     printf '%s\n' "${output}" | awk -F'\t' -v wt="${WT}" '$9 == wt { print $3 }'
 }
 
+bucket_column() {
+    printf '%s\n' "${output}" | awk -F'\t' -v wt="${WT}" '$9 == wt { print $8 }'
+}
+
+write_recent_transcript() {
+    export HOME="${TEST_ROOT}/home"
+    local main_wt slug
+    main_wt="$(cd "${TEST_ROOT}/repo" && pwd -P)"
+    slug="$(printf '%s' "${main_wt}" | sed 's#^/##; s#/#-#g')"
+    mkdir -p "${HOME}/.claude/projects/${slug}/agent-transcripts"
+    printf '{"cwd":"%s"}\n' "${WT}" >"${HOME}/.claude/projects/${slug}/agent-transcripts/chat.jsonl"
+}
+
 @test "marks a branch merged into a master default branch as MERGED=YES" {
     run bash "${SCRIPT}" "${TEST_ROOT}/repo"
 
@@ -81,4 +94,24 @@ merged_column() {
 
     [ "${status}" -eq 2 ]
     printf '%s\n' "${output}" | grep -q 'error: unknown option: --bogus'
+}
+
+@test "holds a merged worktree with a recent chat for a check" {
+    write_recent_transcript
+
+    run bash "${SCRIPT}" "${TEST_ROOT}/repo"
+
+    [ "${status}" -eq 0 ]
+    [ "$(bucket_column)" = "verify-recent-chat" ]
+}
+
+@test "holds a merged worktree with a recent chat when GNU coreutils come first" {
+    local gnubin=/opt/homebrew/opt/coreutils/libexec/gnubin
+    [ -d "${gnubin}" ] || skip "GNU coreutils from Homebrew are not installed"
+    write_recent_transcript
+
+    PATH="${gnubin}:${PATH}" run bash "${SCRIPT}" "${TEST_ROOT}/repo"
+
+    [ "${status}" -eq 0 ]
+    [ "$(bucket_column)" = "verify-recent-chat" ]
 }
