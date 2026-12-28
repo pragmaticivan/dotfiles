@@ -10,6 +10,10 @@ Rules for all types:
 - An unknown becomes an open question with an owner. Do not guess an answer.
 - Tag each open question `[blocking]` or `[non-blocking]`. An agent does not start a ticket with a `[blocking]` question. Thus tag a question `[blocking]` only when a different answer changes what gets built. A question that the engineer can answer from the code, or that changes only a detail, is `[non-blocking]`.
 - Do not add scope that the request did not ask for: new error types, metrics, or targets. Put an idea like that in `Open questions` as `[non-blocking]`.
+- `Acceptance Criteria` is what a reviewer checks before the merge. `Outcome` is what a person reads after the release.
+- `Success` always names one metric and the place to read it. When the request gives no metric, write one marked `(proposed)`, for example "filtered exports each week, in the access log (proposed). Baseline not measured." Then add an open question that asks the owner to confirm it. This is the one metric that you can add.
+- Use a number in `Outcome` only when the request or a source you read gives it. For an epic child, name the part of the epic `Outcome` that this ticket moves.
+- One ticket is one pull request in one repository: 2 to 8 `Acceptance Criteria` items, and 600 words at most. Split a larger ticket.
 - Name a file, symbol, or command only when you read it in the code. Otherwise write `not verified`.
 - Keep lists flat. Jira renders nested lists badly.
 
@@ -24,6 +28,10 @@ Rules for all types:
 ## Acceptance Criteria
 - [ ] <Given a state, when an action, then an observable result.>
 
+## Outcome
+- **Success:** <What changes after the release, and where a person reads it. Baseline to target when known.>
+- **Guard:** <What must not get worse, and the check that shows it.>
+
 ## Out of scope
 - <Adjacent work that a reader could expect here, and that this ticket does not do.>
 
@@ -32,6 +40,7 @@ Rules for all types:
 
 ## Agent notes
 - **Ready for an agent:** <yes | no, blocked on the questions above>
+- **Repo:** <The one repository that the pull request goes in. Jira component: name, or not verified.>
 - **Area:** <`path/` (verified) or not verified>
 - **Start here:** <`path/file.ext` symbol, or not verified>
 - **Verify:** <`command` that proves the Acceptance Criteria items>
@@ -50,6 +59,10 @@ Rules for all types:
 ## Acceptance Criteria
 - [ ] <An observable end state: a command output, a metric, a config value.>
 
+## Outcome
+- **Success:** <What changes after the release, and where a person reads it. Baseline to target when known.>
+- **Guard:** <What must not get worse, and the check that shows it.>
+
 ## Approach
 <Optional. One to three lines on the known approach. Write "Open" when the engineer chooses.>
 
@@ -61,6 +74,7 @@ Rules for all types:
 
 ## Agent notes
 - **Ready for an agent:** <yes | no, blocked on the questions above>
+- **Repo:** <The one repository that the pull request goes in. Jira component: name, or not verified.>
 - **Area:** <`path/` (verified) or not verified>
 - **Start here:** <`path/file.ext` symbol, or not verified>
 - **Verify:** <`command`>
@@ -88,12 +102,17 @@ Rules for all types:
 - [ ] The repro steps give the expected result.
 - [ ] A regression test fails before the fix and passes after it.
 
+## Outcome
+- **Success:** <What changes after the release, and where a person reads it. Baseline to target when known.>
+- **Guard:** <What must not get worse, and the check that shows it.>
+
 ## Open questions
 - [blocking] <Question.> Owner: <name or role>.
 
 ## Agent notes
 - **Ready for an agent:** <yes | no, blocked on the questions above>
 - **Suspected cause:** <`path/file.ext` symbol and why, or unknown>
+- **Repo:** <The one repository that the pull request goes in. Jira component: name, or not verified.>
 - **Area:** <`path/` (verified) or not verified>
 - **Verify:** <`command` that runs the regression test>
 - **Constraints:** <What must not change.>
@@ -107,18 +126,21 @@ Rules for all types:
 
 **TL;DR** <The outcome in one sentence.>
 **Why now** <The goal, with evidence.>
-**Success measure** <Metric: baseline to target, by date.>
+
+## Outcome
+- **Success:** <Metric: baseline to target, by date, and where a person reads it.>
+- **Guard:** <What must not get worse, and the check that shows it.>
 
 ## Scope
 - In: <Item.>
 - Out: <Item.>
 
 ## Breakdown
-| # | Ticket | Type | Depends on | Lane |
-|---|--------|------|------------|------|
-| 1 | <Title> | Story | none | A |
-| 2 | <Title> | Task | 1 | A |
-| 3 | <Title> | Story | none | B |
+| # | Ticket | Type | Repo | Depends on | Lane |
+|---|--------|------|------|------------|------|
+| 1 | <Title> | Story | <Repo> | none | A |
+| 2 | <Title> | Task | <Repo> | 1 | A |
+| 3 | <Title> | Story | <Repo> | none | B |
 
 Tickets in one lane run in order. Different lanes run in parallel and do not edit the same files.
 

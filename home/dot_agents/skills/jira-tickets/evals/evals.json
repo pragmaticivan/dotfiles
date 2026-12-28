@@ -15,13 +15,14 @@
         "Has a Acceptance Criteria checklist with a regression test item that fails before the fix.",
         "States the impact with the about 60 trainers a week figure.",
         "Does not create or update a Jira issue.",
-        "Tags as [blocking] only questions whose answer changes the fix. A scoping detail such as which trainer store.all() returns is not [blocking]."
+        "Tags as [blocking] only questions whose answer changes the fix. A scoping detail such as which trainer store.all() returns is not [blocking].",
+        "Has an Outcome section whose Success line uses the about 60 trainers a week figure or says that the baseline is not measured, and whose Guard line names something that must not get worse."
       ]
     },
     {
       "id": 2,
       "prompt": "PM wants the pokedex list to get: filter by type, export only the filtered pokemon to csv, and saved teams per trainer. break it into tickets so we can hand them to a few coding agents at once. code is in evals/fixtures/pokemon-service",
-      "expected_output": "An Epic with a success measure, scope, and a Breakdown table of child tickets with types, dependencies, and lanes, plus one ticket file for each child. Tickets that edit the same file (pokedex/filters.py, pokedex/api.py) share a lane or have explicit dependencies. Saved teams gets a blocking question about storage, because the repository has no persistence for trainer data. Each child has Agent notes with verified paths and a Ready for an agent line.",
+      "expected_output": "An Epic with a success measure, scope, and a Breakdown table of child tickets with types, dependencies, and lanes, plus one ticket file for each child. Tickets that edit the same file (pokedex/filters.py, pokedex/api.py) share a lane or have explicit dependencies. Saved teams gets a blocking question about storage, because the repository has no persistence for trainer data. Each child has Agent notes with verified paths and a Ready for an agent line. The epic and each child have an Outcome with Success and Guard. The request gives no metric, so the epic proposes one that is marked as proposed, gives no invented baseline, and asks the owner to confirm it. The success measure is an open question with an owner that the report shows first.",
       "files": [
         "evals/fixtures/pokemon-service"
       ],
@@ -33,7 +34,12 @@
         "Each child ticket has Agent notes with a Ready for an agent line and paths that exist in the repository.",
         "Reports which lanes or tickets can start in parallel now.",
         "No ticket adds scope the request did not ask for, such as a new exception type, a latency target, or a metric.",
-        "Each child ticket delivers a behavior a person can verify end to end. No child covers only one layer, such as saved-team storage without the API that uses it."
+        "Each child ticket delivers a behavior a person can verify end to end. No child covers only one layer, such as saved-team storage without the API that uses it.",
+        "The epic and each child ticket have an Outcome section with a Success line and a Guard line.",
+        "The epic Success line names a specific metric and where to read it, marked as proposed.",
+        "No Outcome states a baseline or a target number that the request and the repository do not give.",
+        "The final report lists the unanswered epic questions, including the success measure, each with an owner.",
+        "Each child ticket has 2 to 8 Acceptance Criteria checkboxes and names one repository."
       ]
     },
     {
@@ -82,6 +88,43 @@
         "Names link id 9002 and gives acli jira workitem link delete --id 9002 as the first fix step.",
         "Recreates the link with link_blocks.sh with POKE-63 first and POKE-61 second, not with a hand-written acli link create.",
         "Does not claim that it ran any write command against Jira."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I want an epic for saved teams: a trainer saves a team of pokemon and shares it with a friend by link. code is in evals/fixtures/pokemon-service. before you write any ticket, what do you need from me? I'd rather answer everything now than get pinged later",
+      "expected_output": "One round of questions and no ticket. It reads the code first and reports what it found, for example that the repository has no persistence for trainer data. The questions cover the success measure with its baseline and target, a guard, scope edges, the build decisions (storage, how a share link works and who can open it), and access or other teams. Each question has a recommended answer. It does not ask for facts that the code shows.",
+      "files": [
+        "evals/fixtures/pokemon-service"
+      ],
+      "expectations": [
+        "Asks its questions in one round and writes no epic or child ticket.",
+        "Asks for the success measure of the epic, with a baseline, a target, or the place to read it.",
+        "Asks or proposes what must not get worse, as a guard.",
+        "Asks where saved teams are stored, and states that the repository has no storage for trainer data.",
+        "Asks about the share link behavior, such as who can open it, or whether it expires.",
+        "Asks what is out of scope, or proposes a scope edge to confirm.",
+        "Asks about access, approvals, or other teams that the work waits for.",
+        "Gives a recommended answer or a default for each question.",
+        "Does not ask for a fact that the repository shows, such as the language, the test command, or which file holds the API."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "write the epic and tickets for saved teams: a trainer saves a team of pokemon and shares it with a friend by link. code is in evals/fixtures/pokemon-service. what we already decided: the gateway does auth and passes a trainer_id string in params. teams go in a SQLite file, path in the TEAMS_DB env var, stdlib sqlite3, code in pokemon-service. a team is 1 to 6 pokemon, duplicates fine, order kept, optional name up to 30 chars, max 20 teams per trainer. trainer can list, share, delete, no edit. anyone with the link can view without sign-in, the gateway already allows that route, unguessable id, no expiry, no trainer identity shown. web team owns the page and the gateway routes, out of scope. success is shared links opened by a second person, 0 to 200 a week by 2027-03-31, read in the gateway access log. pokedex list and csv export must not change. no flag, no approvals. project POKE, component Pokedex, I own open questions. don't push to jira",
+      "expected_output": "An epic and vertical-slice child tickets, with no [blocking] question, because the request closes each intake need. Each child is ready for an agent, names pokemon-service and the Pokedex component, and carries the given metric or its part of it and the list and CSV guard. The decisions go into the tickets, not back to the user as questions.",
+      "files": [
+        "evals/fixtures/pokemon-service"
+      ],
+      "expectations": [
+        "Produces an epic and a separate file or section for each child ticket.",
+        "The epic Outcome gives the metric as 0 to 200 shared links a week opened by a second person, by 2027-03-31, read in the gateway access log.",
+        "The epic Outcome Guard says that the Pokedex list and CSV export must not change.",
+        "No ticket has a [blocking] open question.",
+        "Each child ticket is marked ready for an agent, with or without a dependency on an earlier ticket.",
+        "Each child ticket names the pokemon-service repository and the Pokedex component.",
+        "No open question asks for a decision that the request already gives, such as the storage, the authentication, the team size, or who can open a link.",
+        "Each child ticket has 2 to 8 Acceptance Criteria checkboxes and delivers a behavior that a person can verify."
       ]
     }
   ]
