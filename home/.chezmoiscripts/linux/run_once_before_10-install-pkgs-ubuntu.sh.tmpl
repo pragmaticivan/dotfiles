@@ -13,21 +13,6 @@ esac
 
 ##########################################
 
-echo 'INSTALLING SOFTWARE PROPERTIES COMMON...'
-
-sudo apt-get install software-properties-common
-
-##########################################
-
-{{ if .pkgs.ubuntu.repositories }}
-echo 'ADDING REPOSITORIES...'
-{{ range $repository := .pkgs.ubuntu.repositories }}
-sudo add-apt-repository '{{ $repository }}'
-{{ end }}
-{{ end }}
-
-##########################################
-
 echo 'UPDATING SOURCES...'
 
 sudo apt update
@@ -59,7 +44,7 @@ fi
 
 ##########################################
 
-{{ if .pkgs.ubuntu.repositories }}
+{{ if .pkgs.ubuntu.oneScriptInstall }}
 echo 'INSTALLING PACKAGES VIA ONE SCRIPT INSTALL...'
 {{ range $script := .pkgs.ubuntu.oneScriptInstall }}
 curl -sSfL '{{ $script }}' | sh
