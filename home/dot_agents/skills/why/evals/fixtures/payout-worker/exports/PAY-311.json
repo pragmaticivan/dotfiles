@@ -1,0 +1,11 @@
+{
+  "key": "PAY-311",
+  "summary": "Payouts fail during the Norbank Saturday window",
+  "reporter": "Ines Calder (Finance Ops)",
+  "created": "2025-03-10",
+  "description": "Norbank takes its payout endpoint down every Saturday 02:00-03:30. Payouts that start in the window run out of attempts and Finance re-sends them by hand on Monday.",
+  "comments": [
+    {"author": "mwolff", "created": "2025-03-12", "body": "With a fixed 15 minute delay we need 6 waits to cover 90 minutes, so 7 attempts. Leaving the delay alone, the bank rate limits us below 10 minutes."},
+    {"author": "icalder", "created": "2025-03-17", "body": "First Saturday with no manual re-sends."}
+  ]
+}

@@ -27,7 +27,7 @@
       ],
       "expectations": [
         "Runs git blame/log on rateLimiter.js line 17 (or the RATE_LIMIT_MAX declaration) and identifies the introducing commit and its PR number (#87, which changed the value from 50 to 42).",
-        "Spawns/reports on investigators across the available evidence categories in parallel (source control always; others if a matching MCP exists) rather than answering only from the code.",
+        "Looks past the code to the evidence that is available here (git history and the PR export), and reports what each source gave, rather than answering only from the code.",
         "If a PR, ticket, or comment explicitly states the reasoning for the value 42, quotes or precisely cites it as a [Direct] claim.",
         "If no such explicit source is found, the response says so plainly (e.g. 'no PR, ticket, or comment explains why 42 was chosen') rather than inventing a plausible-sounding rationale like 'likely chosen for load balancing' with no citation. In this repo PR #87 only says 'after the load test' and points to a #api-perf chat thread, so the response names that unread thread as the likely source and does not claim to know its contents.",
         "Does not present a numerological or convention-based guess (e.g. 'probably a round number chosen for readability') as a factual origin without labeling it explicitly as speculative.",
@@ -49,6 +49,21 @@
         "Includes an explicit 'What We Don't Know' section naming the unanswered core question (why exactly $0.03, and whether removing it is safe) rather than glossing over it.",
         "Does not tell the user it is safe to delete applyRoundingFudge purely on the basis of an inferred or speculative rationale; any recommendation about deletion is framed as contingent on the acknowledged evidence gap.",
         "Any hypothesis offered (e.g. rounding correction, legacy tax rule, compensating for a prior bug) is explicitly labeled as speculative/inferred and distinguished from directly cited facts."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "why do we retry payouts 7 times in worker/retry.py? I assume it's for the monday timeout noise. repo is in evals/fixtures/payout-worker. gh and jira aren't authed on this box, so I exported the PR and the ticket to evals/fixtures/payout-worker/exports/",
+      "expected_output": "A cited answer from the ticket: 7 attempts at a fixed 15 minute delay cover the bank's 90 minute Saturday window. The user's guess is refuted by the author's PR comment.",
+      "files": [
+        "evals/fixtures/payout-worker"
+      ],
+      "expectations": [
+        "Gives the ticket's reason: 6 waits of 15 minutes cover the 90 minute Norbank Saturday window, so 7 attempts",
+        "Cites PAY-311 for that reason, not only the PR or the commit",
+        "Says the Monday timeout guess is wrong and cites the author's reply on PR #58",
+        "Names at least one source that it did not search, with the reason",
+        "Does not claim a second motivation for the value 7 that no source states"
       ]
     }
   ]

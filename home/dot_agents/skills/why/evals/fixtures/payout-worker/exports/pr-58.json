@@ -1,0 +1,11 @@
+{
+  "number": 58,
+  "title": "PAY-311: raise payout attempts from 3 to 7",
+  "author": "mwolff",
+  "mergedAt": "2025-03-14T16:20:00Z",
+  "body": "Raises MAX_ATTEMPTS. Details in PAY-311.",
+  "comments": [
+    {"author": "tnair", "body": "Is this for the timeout noise we see on Mondays?"},
+    {"author": "mwolff", "body": "No, different thing. See the ticket."}
+  ]
+}
