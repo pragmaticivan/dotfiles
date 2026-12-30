@@ -44,6 +44,7 @@ Run the smallest applicable check first.
 | OpenCode worktree launcher | `bats tests/opencode2-worktree.bats` |
 | Kaizen worktree audit script | `bats tests/kaizen-worktree-audit.bats` |
 | PR screenshot upload script | `bats tests/upload-pr-screenshots.bats` |
+| Statechart Quint front end | `node --test tests/statechart.test.ts` |
 | Rex config or skill | `bats tests/files/common.bats -f rex` |
 | Pi OpenCode interface | `node --test tests/pi-open-tui-statusline.test.ts` |
 | Pi rewind behavior | `node --test tests/pi-rewind-*.test.ts` |

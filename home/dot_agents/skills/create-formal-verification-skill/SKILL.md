@@ -63,6 +63,8 @@ From the skill alone, the next agent must be able to do these tasks:
 
 Put the coverage record and the sync commit in the skill. Tell the next agent to move the sync commit forward only after it confirms that the verification agrees with the code at the new commit. Use the real commands, paths, and nouns of this repo. Leave no placeholders. Pin the Quint version in the command. Name what the command needs: Node, Java 21 or later for the TLC backend, and the download on the first run. A `/path/to/` placeholder is not a path.
 
+If the check is a Quint or TLA+ model, tell the next agent to read each result with the `statechart` skill. It draws the model and gives the shortest path to each broken rule in plain words. Refer to the skill by name. Do not copy its commands or paths into the generated skill.
+
 ## Prove it before you hand off
 
 1. Follow the generated skill one time, as the next agent does, on a scratch change that breaks the property in the real code. The check must catch the break.

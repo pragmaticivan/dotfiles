@@ -24,7 +24,7 @@ A skill named in **bold** here or in a playbook loads through the `Skill` tool. 
 - A "which approach" or "what should this do" question, whether the user asks you or you are about to ask them → if running something can show the answer (behavior, timing, layout, output), build a throwaway sketch per `playbooks/prototype.md`, run it, and answer from what you observed. An estimate or an opinion is not an answer, also when the user only asks what you think. In a read-only Investigation, answer from the evidence instead. Ask only for a product or preference call that no experiment can settle.
 - Any code → name the data shape first, per `principles/model-the-domain.md`.
 - Code that crosses a function boundary, or a design with more than one plausible shape → load **architect** before you compare shapes or write code. Your own comparison, a prototype, or a small codebase does not replace it. Contested design → **interrogate** before shipping. Parallel fan-out or a bakeoff → **swarm**.
-- Concurrency, retries, a state machine, a parser, or unsafe code where a bug is costly and tests miss the interleavings → offer **create-formal-verification-skill**. A change to code that a project verify skill covers, after merges that skipped it → **maintain-formal-verification-skill**.
+- Concurrency, retries, a state machine, a parser, or unsafe code where a bug is costly and tests miss the interleavings → offer **create-formal-verification-skill**. A change to code that a project verify skill covers, after merges that skipped it → **maintain-formal-verification-skill**. A person must understand a Quint or TLA+ model, or its counterexample → **statechart**.
 - Nontrivial multi-step work → the throughput checkpoint (`playbooks/feature.md` step 3).
 
 **Before review**
