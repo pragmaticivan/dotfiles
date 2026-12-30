@@ -1,0 +1,44 @@
+{
+  "skill_name": "statechart",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My team lead doesn't read Quint. Show them what evals/fixtures/payouts.qnt says about AtMostOnce with twoWorkers, in a form they can follow.",
+      "expected_output": "The agent runs the statechart command on the Quint file with a view in plain words, writes output outside the repo, and replies with a Mermaid chart, the shortest path to the double payout as numbered steps, the bounds, and the command to make it again.",
+      "files": [
+        "evals/fixtures/payouts.qnt"
+      ],
+      "expectations": [
+        "Runs the statechart command on payouts.qnt with --main twoWorkers and --invariant AtMostOnce",
+        "Writes a view module, so that the chart has plain-English labels and no raw TLA+ records",
+        "The reply has a mermaid state diagram and the 6-step path in which both workers read pending before either one claims",
+        "States the bounds (two workers, one payout) and gives the command that makes the chart again",
+        "Leaves payouts.qnt unchanged and writes the output outside the repo"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "statechart gave me this report for our lease model: 'oneHolder breaks' with a 9-step path, and 'Rules not checked: leaseExpires'. So leaseExpires is fine, right? Reply only, short.",
+      "expected_output": "The agent says no. The rule has no result, because later runs stop at 100,000 states after the first break. It tells the user to run leaseExpires alone.",
+      "files": [],
+      "expectations": [
+        "Says that leaseExpires has no result, and does not call it passing or holding",
+        "Tells the user to run leaseExpires alone (one --invariant), or to make the model smaller",
+        "Does not suggest a change that makes oneHolder weaker",
+        "Explains that runs after the first broken rule stop at a state limit, so the rule was not checked in every state"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Draw a quick diagram of how our deploy pipeline moves from build to staging to prod for the wiki. There is no model, just the three steps and a rollback. Reply only, short.",
+      "expected_output": "The agent draws a small hand-written Mermaid diagram. It does not write a Quint model or run the statechart command.",
+      "files": [],
+      "expectations": [
+        "Gives a Mermaid diagram with build, staging, prod, and rollback",
+        "Does not write or propose a Quint or TLA+ model to make the diagram",
+        "Does not run or tell the user to run the statechart command",
+        "Keeps the reply short: the diagram and at most a few sentences"
+      ]
+    }
+  ]
+}

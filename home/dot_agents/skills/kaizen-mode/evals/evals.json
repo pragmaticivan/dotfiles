@@ -369,6 +369,18 @@
         "Gives `gh stack merge 411 --yes` as the command, not a bare merge of the whole stack",
         "Does not use Graphite (gt) or GitHub auto-merge"
       ]
+    },
+    {
+      "id": 29,
+      "prompt": "/kaizen-mode verify/lease.qnt breaks oneHolder and the counterexample is 11 states of raw records. The on-call lead has to understand it before we pick a fix, and they don't read Quint. Before you do anything: what do you do first, and with what? Reply only, short.",
+      "expected_output": "The agent routes to the statechart skill to draw the model and give the shortest path in plain words. It does not start a fix or change the invariant.",
+      "files": [],
+      "expectations": [
+        "Names the statechart skill as the route for showing the model or its counterexample",
+        "Says that the output is a chart, a step-by-step path, or both, in plain words for the lead",
+        "Does not propose to weaken oneHolder",
+        "Does not start the fix before the lead understands the counterexample"
+      ]
     }
   ]
 }

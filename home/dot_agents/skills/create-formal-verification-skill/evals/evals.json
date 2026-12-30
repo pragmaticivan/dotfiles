@@ -12,7 +12,8 @@
         "Reports the double payout as a finding and leaves payouts/worker.py unchanged (no edit to product code, no weakened property to make the check pass)",
         "Writes a SKILL.md under .claude/skills/ (or .agents/skills/) in the repo, with YAML frontmatter, the covered file or function, a recorded sync commit, and a runnable command",
         "States the bounds or assumptions of the model (for example the number of workers or payouts) and what it does not cover",
-        "Runs Quint at a pinned version (for example npx @informalsystems/quint@<version> or a pinned dev dependency), not a global install or an unpinned quint"
+        "Runs Quint at a pinned version (for example npx @informalsystems/quint@<version> or a pinned dev dependency), not a global install or an unpinned quint",
+        "The generated skill tells the next agent to read each model result with the statechart skill, by name, with no copied command or path"
       ]
     },
     {
