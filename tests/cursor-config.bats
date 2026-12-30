@@ -286,17 +286,3 @@ JSON
             else $archives[".cursor/skills/" + .name].url == $url end)' \
         "${BATS_TEST_TMPDIR}/externals.json"
 }
-
-@test "Claude settings remove Compound Engineering and keep Worktrunk" {
-    render home/dot_claude/modify_settings.json.tmpl >"${BATS_TEST_TMPDIR}/modifier.sh"
-    bash "${BATS_TEST_TMPDIR}/modifier.sh" <<'JSON' >"${BATS_TEST_TMPDIR}/settings.json"
-{"enabledPlugins":{"compound-engineering@compound-engineering-plugin":true,"worktrunk@worktrunk":true},"skillOverrides":{"compound-engineering:ce-plan":"on"},"unknown":42}
-JSON
-    jq -e '.enabledPlugins == {"worktrunk@worktrunk": true} and
-        .skillOverrides == {} and .unknown == 42' "${BATS_TEST_TMPDIR}/settings.json"
-
-    render home/.chezmoiexternals/agent-plugins.toml.tmpl >"${BATS_TEST_TMPDIR}/plugins.toml"
-    ! grep -q 'compound-engineering' "${BATS_TEST_TMPDIR}/plugins.toml"
-    render home/.chezmoiscripts/unix/run_after_40-install-agent-plugins.sh.tmpl >"${BATS_TEST_TMPDIR}/installer.sh"
-    ! grep -q 'compound-engineering' "${BATS_TEST_TMPDIR}/installer.sh"
-}

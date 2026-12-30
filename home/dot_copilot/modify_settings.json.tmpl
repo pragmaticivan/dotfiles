@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Copilot CLI rewrites ~/.copilot/settings.json when a setting changes in the
+# session, for example the model picker or /settings. A plain template thus
+# shows a large diff after each change. This script merges the managed keys into
+# the live file and keeps every other key.
+#
+# `defaultPermissionMode: allow-all` matches the `permissions.defaultMode: auto`
+# of Claude Code, thus Copilot stops asking for each command and each file.
+# `allowedUrls: ["*"]` matches `WebFetch(domain:*)`, thus the URL prompt stops.
+#
+# Copilot CLI accepts `permissions.allow` and `permissions.deny` from
+# organization policy only, not from this file. The deny list of Claude Code
+# lives in the preToolUse hook at ~/.copilot/hooks/permission-guard.sh, which
+# denies also in allow-all mode.
+set -euo pipefail
+
+managed=$(
+    cat <<'MANAGED_JSON'
+{
+  "defaultPermissionMode": "allow-all",
+  "allowedUrls": [
+    "*"
+  ],
+  "theme": "github",
+  "transparentBackground": false,
+  "banner": "never",
+  "scrollbar": false,
+  "renderMarkdown": true,
+  "renderHexColors": true,
+  "terminalProgress": true,
+  "tabs": {
+    "enabled": true,
+    "sort": [
+      "copilot",
+      "agents"
+    ],
+    "hide": [
+      "issues",
+      "pull-requests",
+      "gists"
+    ]
+  },
+  "sidebar": {
+    "enabled": true,
+    "showHeaderButtons": false,
+    "showCloseButton": false,
+    "hoverFocus": false,
+    "coloredHints": false,
+    "accentActiveSession": false
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.copilot/statusline.sh",
+    "padding": 0
+  }
+}
+MANAGED_JSON
+)
+
+current=$(cat)
+
+# `brew bundle` runs after chezmoi writes the files, thus the first apply on a
+# new machine has no jq. Write the managed keys, and merge at the next apply.
+if ! command -v jq >/dev/null 2>&1; then
+    printf '%s\n' "$managed"
+    exit 0
+fi
+
+if ! printf '%s' "$current" | jq -e . >/dev/null 2>&1; then
+    current='{}'
+fi
+
+merged=$(jq -n --argjson cur "$current" --argjson man "$managed" '$cur * $man')
+
+# The live file already holds the managed keys. Keep it, thus the key order of
+# Copilot CLI makes no diff.
+if [ "$(printf '%s' "$current" | jq -Sc .)" = "$(printf '%s' "$merged" | jq -Sc .)" ]; then
+    printf '%s\n' "$current"
+else
+    printf '%s\n' "$merged"
+fi

@@ -67,7 +67,8 @@ function lint_plain_shell() {
 
     while IFS= read -r file; do
         files+=("${file}")
-    done < <(repo_files 'setup.sh' 'scripts' 'install' 'home/dot_claude/hooks' |
+    done < <(repo_files 'setup.sh' 'scripts' 'install' 'home/dot_claude/hooks' \
+        'home/dot_copilot/hooks' |
         grep -E '\.sh$')
 
     if [ ${#files[@]} -eq 0 ]; then

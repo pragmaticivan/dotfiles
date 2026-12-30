@@ -12,6 +12,8 @@ Use `chezmoi source-path <target>` to find the source for an installed file. Use
 | OpenCode CLI configuration | `home/dot_config/opencode/cli.json` | `~/.config/opencode/cli.json` |
 | OpenCode plugins | `home/dot_config/opencode/plugins/` | `~/.config/opencode/plugins/` |
 | OpenCode plugin dependencies | `home/dot_config/opencode/package.json` | `~/.config/opencode/package.json` |
+| Copilot CLI settings | `home/dot_copilot/modify_settings.json.tmpl` | `~/.copilot/settings.json` |
+| Copilot CLI permission guard | `home/dot_copilot/hooks/` | `~/.copilot/hooks/` |
 | Pi configuration | `home/dot_pi/agent/` | `~/.pi/agent/` |
 | Shared agent skills | `home/dot_agents/skills/` | `~/.agents/skills/` |
 | Rex configuration | `home/dot_config/rex/init.lua` | `~/.config/rex/init.lua` |
@@ -44,6 +46,7 @@ Run the smallest applicable check first.
 | OpenCode worktree launcher | `bats tests/opencode2-worktree.bats` |
 | Kaizen worktree audit script | `bats tests/kaizen-worktree-audit.bats` |
 | PR screenshot upload script | `bats tests/upload-pr-screenshots.bats` |
+| Copilot permission guard | `bats tests/copilot-permission-guard.bats` |
 | Statechart Quint front end | `node --test tests/statechart.test.ts` |
 | Rex config or skill | `bats tests/files/common.bats -f rex` |
 | Pi OpenCode interface | `node --test tests/pi-open-tui-statusline.test.ts` |
