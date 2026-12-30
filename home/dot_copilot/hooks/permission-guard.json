@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "bash": "$COPILOT_HOOK_DIR/permission-guard.sh",
+        "matcher": "Bash|Read|Write|Edit",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
