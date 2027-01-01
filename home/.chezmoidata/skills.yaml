@@ -5,59 +5,59 @@
 external_skills:
   gh-stack:
     repo: github/gh-stack
-    sha: 14fc42ed9b6c376a53b2f999f138d3bd26dac546
+    sha: 80b6d6e910cc1b7eaa26b961d7721ade21084fed
     path: skills/gh-stack
   skill-creator:
     repo: anthropics/claude-plugins-official
-    sha: b819188d2eea14e0400556ca29dbd1179a7c595b
+    sha: c9308d8f85c0dd11919e9c9620743e5246980241
     path: plugins/skill-creator/skills/skill-creator
   shadcn:
     repo: shadcn-ui/ui
-    sha: a85299a9edd2a961e32f01ced86963a852652bd2
+    sha: 8e277dbcc3cb2753c3f0354455338f68443e63f8
     path: skills/shadcn
   show-me:
     repo: humanlayer/skills
-    sha: 3c2629142c5d437428269b1b722b08c0b87f574d
+    sha: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
     path: plugins/show-me/skills/show-me
   impeccable:
     repo: pbakaus/impeccable
-    sha: 63b04e2530f5c7b41ea83c133daab24f34912456
+    sha: b6ac55db8e4d880695f2a5f03dc39e9facf0e839
     path: .agent/skills/impeccable
   # The repo holds a roster of skills. Only the flagship one is installed.
   taste-skill:
     repo: Leonxlnx/taste-skill
-    sha: ccbc15639c97057cbfcf32ecebc38ef716e4bb37
+    sha: 033b4aa63209158a6a8dd90c8a20bc2e782efbca
     path: skills/taste-skill
   grilling:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/productivity/grilling
   grill-me:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/productivity/grill-me
   grill-with-docs:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/grill-with-docs
   improve-codebase-architecture:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/improve-codebase-architecture
   codebase-design:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/codebase-design
   domain-modeling:
     repo: mattpocock/skills
-    sha: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    sha: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/domain-modeling
 
 agent_plugins:
   - name: worktrunk
     marketplace: worktrunk
     repo: max-sixty/worktrunk
-    sha: 852f6ea288b360f10bdaab0a4925c255c68f9b50
+    sha: 54b31e9b3e95275150f6c6de596864894a4b727b
     cursor_skill: plugins/worktrunk/skills/worktrunk
     include:
       - .agents
